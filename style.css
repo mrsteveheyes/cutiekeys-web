@@ -417,16 +417,3 @@ img { display: block; }
 .scr.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 /* hide the screenshot's own status bar, so the phone's live one sits on top cleanly */
 .scr.shot::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 44px; background: var(--shot-bg, #FAF7FE); }
-
-/* ---------- Not out yet: store buttons are stamped "Coming soon" ---------- */
-.btn-store.is-soon { position: relative; cursor: default; background: #A79FBC; }
-.btn-store.is-soon:hover { transform: none; box-shadow: none; }
-.btn-store.is-soon .stamp {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-9deg);
-  padding: 3px 12px 2px; border: 3px solid #E0457B; border-radius: 10px;
-  font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
-  color: #E0457B; background: rgba(255,255,255,.92);
-  box-shadow: 0 2px 0 rgba(224,69,123,.25);
-  pointer-events: none;
-}
-.btn-store.big.is-soon .stamp { font-size: 19px; }

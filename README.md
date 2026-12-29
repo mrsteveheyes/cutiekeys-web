@@ -16,4 +16,4 @@ Run it locally:
 
 Terms link to Apple's standard licence agreement (EULA).
 
-Still to fill in: the App Store link (`href="#"`) and the iOS version.
+The App Store link is https://apps.apple.com/gb/app/cutiekeys/id6846830641 (header button and both store buttons in `index.html`).
