@@ -9,6 +9,7 @@
   --display: 'Fredoka', system-ui, sans-serif;
   --text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --glide: cubic-bezier(0.3, 0, 0.3, 1.3); /* the phone's moves: a gentle start and a small bounce */
   --step-h: max(520px, calc(100svh - 84px)); /* the window less the header, so the phone fits from the very top */
   --phone-scale: 1;
 }
@@ -61,17 +62,18 @@ img { display: block; }
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
   transform: translateX(var(--stage-x, 0px));
-  transition: transform 900ms var(--spring);
+  transition: transform 900ms var(--glide);
 }
 .blob {
-  position: absolute; width: 540px; height: 540px; border-radius: 50%;
+  position: absolute; width: 540px; height: 540px; border-radius: 56% 44% 52% 48%;
   background: var(--blob, #E9E0FF); transition: background 700ms ease;
   animation: blobby 12s ease-in-out infinite;
 }
 @keyframes blobby {
-  0%, 100% { border-radius: 50% 50% 50% 50%; }
-  33% { border-radius: 56% 44% 52% 48%; }
-  66% { border-radius: 46% 54% 47% 53%; }
+  /* transforms only: animating border-radius repaints the blob on every frame */
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  33% { transform: rotate(50deg) scale(1.02, .98); }
+  66% { transform: rotate(-35deg) scale(.98, 1.02); }
 }
 .sparkle { position: absolute; transition: opacity 500ms ease; animation: twinkle 3s ease-in-out infinite; }
 .sparkle-a { left: calc(50% + 200px); top: 140px; }
@@ -93,13 +95,13 @@ img { display: block; }
 .phone-shadow {
   position: absolute; left: 50%; bottom: -44px; width: 270px; height: 42px; margin-left: -135px;
   border-radius: 50%; background: rgba(59,42,92,.32); filter: blur(18px);
-  transform: translateX(var(--shadow-x, 0px)); transition: transform 900ms var(--spring);
+  transform: translateX(var(--shadow-x, 0px)); transition: transform 900ms var(--glide);
 }
 .phone {
   position: relative; width: 332px; height: 690px;
   transform-style: preserve-3d;
   transform: var(--phone-t, none);
-  transition: transform 900ms var(--spring);
+  transition: transform 900ms var(--glide);
 }
 .phone-edge { position: absolute; inset: 0; transform-style: preserve-3d; }
 .phone-edge > div { position: absolute; inset: 0; border-radius: 57px; }
@@ -410,6 +412,7 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .blob { border-radius: 50%; }
 }
 
 /* ---------- Real app screenshots inside the phone ---------- */
